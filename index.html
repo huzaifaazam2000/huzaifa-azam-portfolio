@@ -11,8 +11,9 @@
 <meta property="og:title" content="Huzaifa Azam | Engineering Research Portfolio">
 <meta property="og:description" content="Explore my PhD research, engineering projects and publications.">
 <meta property="og:image" content="https://huzaifaazam2000.github.io/huzaifa-azam-portfolio/chang-2023-figure-2.jpg">
-<meta name="theme-color" content="#f7f7f2">
+<meta name="theme-color" content="#f3f7ff">
 <link rel="stylesheet" href="style.css">
+<script src="research-previews.js" defer></script>
 <script src="portfolio.js" defer></script>
 </head>
 <body>
@@ -42,11 +43,12 @@
     </figure>
   </section>
   <div class="profile-bar">
-    <div class="wrap profile-inner"><span class="profile-label">Find me on</span>
-    <a href="https://www.linkedin.com/in/huzaifa-azam-9018b5178/">LinkedIn</a>
-    <a href="https://scholar.google.com/citations?user=0VVaxPcAAAAJ&amp;hl=en">Google Scholar</a>
-    <a href="https://www.researchgate.net/profile/Huzaifa-Azam-4?ev=hdr_xprf">ResearchGate</a>
-    <a href="https://orcid.org/0009-0003-2401-3295">ORCID</a></div>
+    <nav class="wrap profile-inner" aria-label="Professional profiles">
+      <a class="profile-card" href="https://www.linkedin.com/in/huzaifa-azam-9018b5178/"><img src="logo-linkedin.png" width="26" height="26" alt=""><span><strong>LinkedIn</strong><small>Professional profile</small></span></a>
+      <a class="profile-card" href="https://scholar.google.com/citations?user=0VVaxPcAAAAJ&amp;hl=en"><img src="logo-scholar.png" width="26" height="26" alt=""><span><strong>Google Scholar</strong><small>Papers and citations</small></span></a>
+      <a class="profile-card" href="https://www.researchgate.net/profile/Huzaifa-Azam-4?ev=hdr_xprf"><img src="logo-researchgate.png" width="26" height="26" alt=""><span><strong>ResearchGate</strong><small>Research and full texts</small></span></a>
+      <a class="profile-card" href="https://orcid.org/0009-0003-2401-3295"><img src="logo-orcid.png" width="26" height="26" alt=""><span><strong>ORCID</strong><small>0009-0003-2401-3295</small></span></a>
+    </nav>
   </div>
 
   <section class="section wrap" id="research" aria-labelledby="research-title">
@@ -100,7 +102,7 @@
   </section>
 
   <section class="section wrap" id="publications" aria-labelledby="publications-title">
-    <div class="section-heading"><p class="eyebrow">Research outputs</p><h2 id="publications-title">Publications</h2><p>Browse by research area or search by title, venue, year or DOI.</p></div>
+    <div class="section-heading"><p class="eyebrow">Research outputs</p><h2 id="publications-title">Publications</h2><p>Preview each paper’s methods and results. Browse by area and year, or search by title, author, venue, or DOI.</p></div>
     <div class="publication-tools">
       <div class="filter-row" id="publication-filters" role="group" aria-label="Filter publications">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="materials" aria-pressed="false">Materials</button><button class="filter" type="button" data-filter="flow" aria-pressed="false">Multiphase flow</button>
@@ -133,7 +135,7 @@
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="monogram" aria-hidden="true">HA</span>Huzaifa Azam</a><span>Research portfolio</span><a href="#top">Back to top</a></div></footer>
 <dialog class="figure-dialog" id="figure-viewer" aria-labelledby="figure-heading">
-  <div class="figure-dialog-header"><h2 id="figure-heading">Published micrograph</h2><form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form></div>
+  <div class="figure-dialog-header"><h2 id="figure-heading">Published research figure</h2><form method="dialog"><button class="button outline" type="submit" autofocus>Close</button></form></div>
   <img id="figure-full" alt="">
   <p id="figure-credit"></p>
 </dialog>

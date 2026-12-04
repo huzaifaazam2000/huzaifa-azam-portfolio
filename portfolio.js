@@ -139,7 +139,8 @@ const paperList = find("publication-list");
 const paperYear = find("paper-year");
 const distinctYears = new Set(publications.map(paper => paper.year));
 distinctYears.forEach(year => paperYear.add(new Option(String(year), String(year))));
-const paperRows = publications.map(paper => {
+const paperRows = publications.map((paper, index) => {
+  const preview = researchPreviews[paper.doi];
   const row = document.createElement("article");
   row.className = "paper";
   const year = document.createElement("span");
@@ -148,6 +149,9 @@ const paperRows = publications.map(paper => {
   const copy = document.createElement("div");
   const title = document.createElement("h3");
   title.textContent = paper.title;
+  const authors = document.createElement("p");
+  authors.className = "paper-authors";
+  authors.textContent = preview.authors;
   const venue = document.createElement("p");
   venue.textContent = `${paper.venue} · ${paper.kind}`;
   const doi = document.createElement("a");
@@ -167,8 +171,8 @@ const paperRows = publications.map(paper => {
   });
   actions.append(doi, citation);
   copy.className = "paper-copy";
-  copy.append(title, venue);
-  row.append(year, copy, actions);
+  copy.append(title, authors, venue);
+  row.append(year, copy, actions, renderResearchPreview(preview, {featured: index === 0}));
   paperList.append(row);
   return row;
 });
@@ -178,7 +182,7 @@ function filterPublications() {
   const terms = normalise(paperSearch.value).split(/\s+/);
   let count = 0;
   publications.forEach((paper, index) => {
-    const searchable = normalise(`${paper.title} ${paper.venue} ${paper.year} ${paper.doi} ${paper.kind} ${paper.area === "flow" ? "multiphase flow" : "materials"}`);
+    const searchable = normalise(`${paper.title} ${paper.venue} ${paper.year} ${paper.doi} ${paper.kind} ${researchPreviews[paper.doi].authors} ${paper.area === "flow" ? "multiphase flow" : "materials"}`);
     const matchesArea = publicationArea === "all" || paper.area === publicationArea;
     const matchesYear = !paperYear.value || paper.year === Number(paperYear.value);
     const visible = matchesArea && matchesYear && terms.every(term => searchable.includes(term));
@@ -232,7 +236,7 @@ find("share").addEventListener("click", () => {
 });
 
 const figureViewer = find("figure-viewer");
-document.querySelectorAll(".hero-image, .lab-figure > a").forEach(link => {
+document.querySelectorAll(".hero-image, .lab-figure > a, .paper-figure > a").forEach(link => {
   link.addEventListener("click", event => {
     if (!figureViewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
