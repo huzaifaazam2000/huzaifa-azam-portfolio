@@ -236,7 +236,7 @@ find("share").addEventListener("click", () => {
 });
 
 const figureViewer = find("figure-viewer");
-document.querySelectorAll(".hero-image, .lab-figure > a, .paper-figure > a").forEach(link => {
+document.querySelectorAll(".research-image, .lab-figure > a, .paper-figure > a").forEach(link => {
   link.addEventListener("click", event => {
     if (!figureViewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
