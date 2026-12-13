@@ -10,24 +10,24 @@
 <meta property="og:url" content="https://huzaifaazam2000.github.io/huzaifa-azam-portfolio/">
 <meta property="og:title" content="Huzaifa Azam | Engineering Research Portfolio">
 <meta property="og:description" content="Explore my PhD research, engineering projects and publications.">
-<meta property="og:image" content="https://huzaifaazam2000.github.io/huzaifa-azam-portfolio/huzaifa-azam.webp">
+<meta property="og:image" content="https://huzaifaazam2000.github.io/huzaifa-azam-portfolio/huzaifa-portrait.webp">
 <meta name="theme-color" content="#f8fafd">
-<link rel="stylesheet" href="style.css?v=manuscript-figures">
+<link rel="stylesheet" href="style.css?v=masters-research">
 <script src="research-previews.js" defer></script>
-<script src="portfolio.js?v=manuscript-figures" defer></script>
+<script src="portfolio.js?v=masters-research" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top"><span class="monogram" aria-hidden="true">HA</span><span>Huzaifa Azam</span></a>
-    <nav aria-label="Main navigation"><a href="#research">PhD research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">PhD research</a><a href="#masters">Master’s</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#about">About</a></nav>
     <button id="share" class="button outline share" type="button"><span aria-hidden="true">⧉</span> Share</button>
   </div>
 </header>
 <main id="main">
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <img class="hero-portrait" src="huzaifa-azam.webp" width="250" height="250" alt="Portrait of Huzaifa Azam" fetchpriority="high">
+    <img class="hero-portrait" src="huzaifa-portrait.webp" width="959" height="960" alt="Portrait of Huzaifa Azam" fetchpriority="high">
     <div class="hero-identity">
       <p class="eyebrow"><span class="status-dot"></span> PhD researcher · Taylor’s University</p>
       <h1 id="hero-title">Huzaifa Azam</h1>
@@ -35,7 +35,7 @@
     <div class="hero-copy">
       <p class="hero-lead">I study how materials, heat and mechanical behaviour shape the reliability of electronics.</p>
       <p class="hero-detail">My PhD focuses on low-temperature solder joints. My earlier work spans multiphase flow, machine learning and mechanical prototyping.</p>
-      <div class="actions"><a class="button primary" href="#research">Explore my PhD</a><a class="button outline" href="#publications">Browse publications</a></div>
+      <div class="actions"><a class="button primary" href="#research">Explore my PhD</a><a class="button outline" href="#masters">Explore my MSc</a></div>
     </div>
     <nav class="profile-inner" aria-label="Professional profiles">
       <a class="profile-card" href="https://www.linkedin.com/in/huzaifa-azam-9018b5178/"><img src="logo-linkedin.png" width="26" height="26" alt=""><span><strong>LinkedIn</strong><small>Professional profile</small></span></a>
@@ -75,6 +75,68 @@
     <p class="supervisor">Taylor’s Research Excellence Scholarship, Scheme A Plus · Supervisor: Dr. Ir. Amares Singh</p>
   </section>
 
+  <section class="section msc-section" id="masters" aria-labelledby="masters-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">MSc in Mechanical Engineering · Universiti Teknologi PETRONAS · 2025</p>
+        <h2 id="masters-title">Master’s research</h2>
+        <p class="msc-thesis-title">Two-Phase Flow Regime Identification Based on Wavelet Transforms and Deep Learning</p>
+        <p>I investigated whether vibrations measured on the wall of a pipe could reveal how air and water were moving inside it. The goal was to identify flow regimes using external sensors, with camera observations used to label the experimental data.</p>
+      </div>
+
+      <div class="msc-layout">
+        <div class="msc-workflow">
+          <h3>From pipe vibrations to flow classification</h3>
+          <details open>
+            <summary>1. Measure and label the flow</summary>
+            <p>In the published experiments, accelerometers captured vibrations on a horizontal acrylic pipe. Camera footage provided reference labels for slug, stratified, and elongated bubbly flow.</p>
+            <figure class="msc-figure">
+              <a href="ecmf-flow-regimes.webp" aria-label="Enlarge the experimental photographs of three flow regimes"><img src="ecmf-flow-regimes.webp" width="995" height="232" alt="Experimental images of slug flow, elongated bubbly flow, and stratified flow in a transparent pipe" loading="lazy"></a>
+              <figcaption>Camera images of the three flow regimes. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 2</a>.</figcaption>
+            </figure>
+          </details>
+          <details>
+            <summary>2. Convert vibrations into time–frequency maps</summary>
+            <p>I used wavelet transforms to show how the signal’s frequency content changed over time. The journal study compared continuous wavelet transforms with synchrosqueezing, which concentrates the time–frequency representation.</p>
+            <figure class="msc-figure">
+              <a href="ecmf-wavelet-comparison.webp" aria-label="Enlarge the comparison of vibration signals and wavelet maps"><img src="ecmf-wavelet-comparison.webp" width="1080" height="1275" alt="Vibration traces and continuous and synchrosqueezed wavelet maps for slug, stratified, and elongated flow" loading="lazy"></a>
+              <figcaption>Signal traces and wavelet maps for the three regimes. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 7</a>.</figcaption>
+            </figure>
+          </details>
+          <details>
+            <summary>3. Train and assess the classifiers</summary>
+            <p>The published study trained AlexNet, VggNet, and ResNet on labelled time–frequency maps and evaluated them on a separate test set. It also used SHAP to examine which features helped the models distinguish the flow regimes.</p>
+          </details>
+          <details>
+            <summary>Additional experiments from the MSc</summary>
+            <p>The wider thesis work combined air–water flow experiments with ANSYS Fluent simulations. I compared continuous and discrete wavelet representations of transient pressure signals and evaluated six neural network architectures. In that comparison, MobileNet reached 97.5% classification accuracy using continuous-wavelet scalograms.</p>
+          </details>
+        </div>
+        <figure class="msc-figure msc-apparatus">
+          <a href="ecmf-flow-loop.webp" aria-label="Enlarge the flow-loop schematic and apparatus photographs"><img src="ecmf-flow-loop.webp" width="1010" height="905" alt="Schematic and photographs of the air–water flow loop, including the accelerometer mount and the acrylic test pipe" loading="lazy"></a>
+          <figcaption>Air–water flow loop and external accelerometer mounting. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 1</a>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="msc-results">
+        <div>
+          <h3>Published test results</h3>
+          <p>ResNet paired with synchrosqueezed wavelet maps achieved the highest reported test accuracy, <strong>97.88%</strong>, on this experimental dataset.</p>
+          <a href="https://doi.org/10.1007/s42757-024-0214-1">Read the ECMF paper</a>
+        </div>
+        <table class="reported-table msc-table">
+          <caption>Classification accuracy reported in ECMF</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Test accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AlexNet</th><td>83.55%</td></tr>
+            <tr><th scope="row">VggNet</th><td>92.76%</td></tr>
+            <tr><th scope="row">ResNet</th><td>97.88%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section projects-section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <div class="section-heading"><h2 id="projects-title">Selected work</h2><p>Explore the question, approach and outcome behind each project.</p></div>
@@ -106,7 +168,7 @@
           <div class="project-content"><p class="card-meta">Published · 2026</p><h3>Tin–bismuth solder reflow</h3><p>How reflow temperature changes wettability and the solder–copper interface.</p><details><summary>Project details</summary><p>We compared 160, 170 and 180 °C reflow conditions. At 170 °C, Sn–58Bi showed the lowest measured contact angle (68.95°) among the tested conditions.</p><a href="https://doi.org/10.1007/s10854-026-18461-9">Read the paper</a></details></div>
         </article>
         <article class="project" id="flow-classification" data-topic="flow">
-          <div class="project-content"><p class="card-meta">Completed · MSc research · 2023–2025</p><h3>Passive flow regime identification</h3><p>Identifying what's flowing inside a pipe by analysing vibrations measured on its surface.</p><details><summary>Project details</summary><p>The first-author paper combined accelerometer signals, synchrosqueezed wavelet transforms and convolutional neural networks. ResNet reached 97.88% classification accuracy in the published study across slug, stratified and elongated flow.</p><a href="https://doi.org/10.1007/s42757-024-0214-1">Read the paper</a></details></div>
+          <div class="project-content"><p class="card-meta">Completed · MSc research · 2023–2025</p><h3>Passive flow regime identification</h3><p>Identifying what's flowing inside a pipe by analysing vibrations measured on its surface.</p><details><summary>Project details</summary><p>The first-author paper combined accelerometer signals, synchrosqueezed wavelet transforms and convolutional neural networks. ResNet reached 97.88% classification accuracy in the published study across slug, stratified and elongated flow.</p><a href="#masters">Explore the master’s research</a></details></div>
         </article>
         <article class="project" id="pipe-vibration" data-topic="flow">
           <div class="project-content"><p class="card-meta">Published · 2024–2026</p><h3>Vibration and forces in pipelines</h3><p>Numerical and experimental studies of flow-induced vibration, forces and pressure drop.</p><details><summary>Project details</summary><p>At Universiti Teknologi PETRONAS I worked with CFD, flow-loop measurements and signal analysis to study how flow regimes and pipe geometry affect structural response.</p><a href="#publications" data-publication-filter="flow">Browse multiphase-flow publications</a></details></div>
