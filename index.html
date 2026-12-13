@@ -12,7 +12,7 @@
 <meta property="og:description" content="Explore my PhD research, engineering projects and publications.">
 <meta property="og:image" content="https://huzaifaazam2000.github.io/huzaifa-azam-portfolio/huzaifa-portrait.webp">
 <meta name="theme-color" content="#f8fafd">
-<link rel="stylesheet" href="style.css?v=masters-research">
+<link rel="stylesheet" href="style.css?v=thesis-story">
 <script src="research-previews.js" defer></script>
 <script src="portfolio.js?v=masters-research" defer></script>
 </head>
@@ -81,59 +81,110 @@
         <p class="eyebrow">MSc in Mechanical Engineering · Universiti Teknologi PETRONAS · 2025</p>
         <h2 id="masters-title">Master’s research</h2>
         <p class="msc-thesis-title">Two-Phase Flow Regime Identification Based on Wavelet Transforms and Deep Learning</p>
-        <p>I investigated whether vibrations measured on the wall of a pipe could reveal how air and water were moving inside it. The goal was to identify flow regimes using external sensors, with camera observations used to label the experimental data.</p>
+        <p>How can we tell how air and water are moving inside an opaque pipe? I used a transparent flow loop to see the patterns directly, then investigated whether simulated pressure signals could distinguish those patterns and others. In a related published study, we tested what could be learned from vibrations measured on the outside of the pipe.</p>
       </div>
 
-      <div class="msc-layout">
-        <div class="msc-workflow">
-          <h3>From pipe vibrations to flow classification</h3>
-          <details open>
-            <summary>1. Measure and label the flow</summary>
-            <p>In the published experiments, accelerometers captured vibrations on a horizontal acrylic pipe. Camera footage provided reference labels for slug, stratified, and elongated bubbly flow.</p>
-            <figure class="msc-figure">
-              <a href="ecmf-flow-regimes.webp" aria-label="Enlarge the experimental photographs of three flow regimes"><img src="ecmf-flow-regimes.webp" width="995" height="232" alt="Experimental images of slug flow, elongated bubbly flow, and stratified flow in a transparent pipe" loading="lazy"></a>
-              <figcaption>Camera images of the three flow regimes. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 2</a>.</figcaption>
-            </figure>
-          </details>
-          <details>
-            <summary>2. Convert vibrations into time–frequency maps</summary>
-            <p>I used wavelet transforms to show how the signal’s frequency content changed over time. The journal study compared continuous wavelet transforms with synchrosqueezing, which concentrates the time–frequency representation.</p>
-            <figure class="msc-figure">
-              <a href="ecmf-wavelet-comparison.webp" aria-label="Enlarge the comparison of vibration signals and wavelet maps"><img src="ecmf-wavelet-comparison.webp" width="1080" height="1275" alt="Vibration traces and continuous and synchrosqueezed wavelet maps for slug, stratified, and elongated flow" loading="lazy"></a>
-              <figcaption>Signal traces and wavelet maps for the three regimes. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 7</a>.</figcaption>
-            </figure>
-          </details>
-          <details>
-            <summary>3. Train and assess the classifiers</summary>
-            <p>The published study trained AlexNet, VggNet, and ResNet on labelled time–frequency maps and evaluated them on a separate test set. It also used SHAP to examine which features helped the models distinguish the flow regimes.</p>
-          </details>
-          <details>
-            <summary>Additional experiments from the MSc</summary>
-            <p>The wider thesis work combined air–water flow experiments with ANSYS Fluent simulations. I compared continuous and discrete wavelet representations of transient pressure signals and evaluated six neural network architectures. In that comparison, MobileNet reached 97.5% classification accuracy using continuous-wavelet scalograms.</p>
-          </details>
-        </div>
-        <figure class="msc-figure msc-apparatus">
-          <a href="ecmf-flow-loop.webp" aria-label="Enlarge the flow-loop schematic and apparatus photographs"><img src="ecmf-flow-loop.webp" width="1010" height="905" alt="Schematic and photographs of the air–water flow loop, including the accelerometer mount and the acrylic test pipe" loading="lazy"></a>
-          <figcaption>Air–water flow loop and external accelerometer mounting. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 1</a>.</figcaption>
-        </figure>
-      </div>
+      <nav class="msc-story-nav" aria-label="Master’s research chapters">
+        <a href="#msc-experiment">Flow-loop experiment</a>
+        <a href="#msc-simulation">CFD simulations</a>
+        <a href="#msc-wavelets">Wavelets and models</a>
+        <a href="#msc-results">Results</a>
+      </nav>
 
-      <div class="msc-results">
-        <div>
-          <h3>Published test results</h3>
-          <p>ResNet paired with synchrosqueezed wavelet maps achieved the highest reported test accuracy, <strong>97.88%</strong>, on this experimental dataset.</p>
-          <a href="https://doi.org/10.1007/s42757-024-0214-1">Read the ECMF paper</a>
+      <section class="msc-chapter" id="msc-experiment" aria-labelledby="msc-experiment-title">
+        <div class="msc-layout">
+          <div class="msc-story-copy">
+            <h3 id="msc-experiment-title">Observe the flow and measure the pipe</h3>
+            <p>In an 8 m horizontal acrylic flow loop, I varied the air and water flow rates. The flow developed over the first 6 m, and a camera recorded it in the last 2 m. An accelerometer mounted on the pipe wall measured radial vibrations.</p>
+            <p>The camera captured three regimes. In <strong>slug flow</strong>, liquid periodically fills the pipe. In <strong>elongated bubble flow</strong>, long pockets of air pass through the liquid. In <strong>stratified flow</strong>, the air and water move in layers.</p>
+            <figure class="msc-figure">
+              <a href="msc-observed-regimes.webp" aria-label="Enlarge the camera images of three flow regimes"><img src="msc-observed-regimes.webp" width="1317" height="304" alt="Three annotated camera images showing slug, elongated bubble, and stratified flow" loading="lazy"></a>
+              <figcaption>Three air–water patterns recorded through the transparent pipe. Master’s thesis, Fig. 3.9.</figcaption>
+            </figure>
+          </div>
+          <figure class="msc-figure msc-apparatus">
+            <a href="msc-flow-loop.webp" aria-label="Enlarge the laboratory flow-loop photograph"><img src="msc-flow-loop.webp" width="744" height="720" alt="Annotated photograph of the horizontal acrylic test pipe and the surrounding laboratory flow loop" loading="lazy"></a>
+            <figcaption>The laboratory flow loop at Universiti Teknologi PETRONAS. Master’s thesis, Fig. 3.2(a).</figcaption>
+          </figure>
         </div>
-        <table class="reported-table msc-table">
-          <caption>Classification accuracy reported in ECMF</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Test accuracy</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">AlexNet</th><td>83.55%</td></tr>
-            <tr><th scope="row">VggNet</th><td>92.76%</td></tr>
-            <tr><th scope="row">ResNet</th><td>97.88%</td></tr>
-          </tbody>
-        </table>
-      </div>
+      </section>
+
+      <section class="msc-chapter" id="msc-simulation" aria-labelledby="msc-simulation-title">
+        <div class="msc-layout">
+          <div class="msc-story-copy">
+            <h3 id="msc-simulation-title">Simulate five regimes and check against measurements</h3>
+            <p>I ran 420 CFD simulations in ANSYS Fluent for a horizontal 3-inch pipe at different air and water velocities. The model covered the three lab-observed regimes plus annular flow, where gas moves through a liquid film, and dispersed bubble flow, where small gas bubbles are distributed through the liquid.</p>
+            <p>I compared simulated flow shapes and dominant frequencies with the lab observations and used published measurements for additional comparisons. Once the simulated flow had developed, I extracted five-second pressure traces for the wavelet analysis.</p>
+          </div>
+          <figure class="msc-figure">
+            <a href="msc-cfd-regimes.webp" aria-label="Enlarge the five simulated flow regimes"><img src="msc-cfd-regimes.webp" width="1280" height="720" alt="CFD diagram showing the pipe inlet, the pressure-sampling location, and contours for five air–water flow regimes" loading="lazy"></a>
+            <figcaption>CFD model and contours for slug, stratified, elongated bubble, annular and dispersed bubble flow. Master’s thesis, Fig. 4.1.</figcaption>
+          </figure>
+        </div>
+        <details class="msc-evidence">
+          <summary>See how dominant frequencies compared</summary>
+          <div class="msc-layout">
+            <div class="msc-story-copy">
+              <p>Dominant frequency measures the strongest repeating component in a signal. For slug flow, it reflects how often a slug passes the measurement location. The thesis reports that the predicted slug passage frequency differed from the experimental measurement by less than 7% in this comparison.</p>
+            </div>
+            <figure class="msc-figure">
+              <a href="msc-frequency-check.webp" aria-label="Enlarge the comparison of dominant frequencies"><img src="msc-frequency-check.webp" width="1368" height="770" alt="Plot and accompanying data comparing dominant frequencies from CFD, laboratory experiments, and published measurements across flow conditions" loading="lazy"></a>
+              <figcaption>Dominant frequency comparison across air and water velocities. Master’s thesis, Fig. 3.22.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <section class="msc-chapter" id="msc-wavelets" aria-labelledby="msc-wavelets-title">
+        <div class="msc-layout">
+          <div class="msc-story-copy">
+            <h3 id="msc-wavelets-title">Turn pressure traces into images a model can classify</h3>
+            <p>I used continuous and discrete wavelet transforms (CWT and DWT) to show how the signals’ frequency content changed over time. The resulting images, called scalograms, show repeated bursts in slug flow and more sustained low-frequency activity in stratified flow.</p>
+            <p>I fine-tuned six convolutional neural networks using those images and compared four colour maps. I used occlusion maps to see which parts of a scalogram influenced the prediction by masking regions and measuring how the model responded.</p>
+          </div>
+          <figure class="msc-figure">
+            <a href="msc-cwt-scalograms.webp" aria-label="Enlarge the two pressure scalograms"><img src="msc-cwt-scalograms.webp" width="712" height="350" alt="Side-by-side continuous wavelet scalograms showing repeated bright peaks for slug flow on the left and diffuse activity for stratified flow on the right" loading="lazy"></a>
+            <figcaption>Pressure scalograms for slug flow (left) and stratified flow (right). Master’s thesis, Fig. 3.26(a–b).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="msc-chapter" id="msc-results" aria-labelledby="msc-results-title">
+        <h3 id="msc-results-title">What the thesis and the published study found</h3>
+        <div class="msc-tracks">
+          <article>
+            <h4>Thesis · Five regimes from simulated pressure</h4>
+            <p>The thesis reports <strong>97.5% classification accuracy</strong> for MobileNet using continuous wavelet scalograms with the Parula colour map. The continuous transform also produced higher accuracy than the discrete transform across the tested architectures.</p>
+          </article>
+          <article>
+            <h4>ECMF paper · Three regimes from measured vibration</h4>
+            <p>ResNet paired with synchrosqueezed wavelets reached <strong>97.88% test accuracy</strong> for slug, stratified and elongated bubble flow. We used SHAP to examine which time–frequency features influenced those predictions.</p>
+            <a href="https://doi.org/10.1007/s42757-024-0214-1">Read the published study</a>
+          </article>
+        </div>
+        <details class="msc-evidence">
+          <summary>Compare continuous and discrete wavelets by regime</summary>
+          <table class="reported-table msc-table">
+            <caption>Classification accuracy by regime · Master’s thesis, Table 4.5</caption>
+            <thead><tr><th scope="col">Regime</th><th scope="col">DWT (combined)</th><th scope="col">CWT</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Stratified</th><td>94%</td><td>98.3%</td></tr>
+              <tr><th scope="row">Slug</th><td>81%</td><td>92.17%</td></tr>
+              <tr><th scope="row">Annular</th><td>95%</td><td>99.2%</td></tr>
+              <tr><th scope="row">Elongated bubble</th><td>90%</td><td>97.9%</td></tr>
+              <tr><th scope="row">Dispersed bubble</th><td>83%</td><td>88%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="msc-evidence">
+          <summary>See how the published study represented measured vibrations</summary>
+          <figure class="msc-figure">
+            <a href="ecmf-wavelet-comparison.webp" aria-label="Enlarge the comparison of experimental vibration signals and wavelet maps"><img src="ecmf-wavelet-comparison.webp" width="1080" height="1275" alt="Experimental vibration traces and continuous and synchrosqueezed wavelet maps for the three flow regimes" loading="lazy"></a>
+            <figcaption>Signals derived from the accelerometer measurements and their wavelet maps. <a href="https://doi.org/10.1007/s42757-024-0214-1">Azam et al. (2025), Fig. 7</a>.</figcaption>
+          </figure>
+        </details>
+        <p class="msc-takeaway">Together, the studies show how pressure and vibration each carry clues about the flow inside a pipe. The next step proposed in the thesis is to test how the method transfers across pipe sizes, orientations and fluid properties.</p>
+      </section>
     </div>
   </section>
 
